@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ChatController;
+use App\Models\Message;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -7,13 +9,9 @@ Route::get('/', function () {
 });
 
 Route::get('/chat', function () {
-    $messages = [
-        ['name' => 'はな', 'body' => 'こんにちは。このチャット、自分で作ったんだって？'],
-        ['name' => 'そら', 'body' => 'そう。Laravel という道具で作ったよ'],
-        ['name' => 'はな', 'body' => 'すごい、ほんとに動いてる'],
-        ['name' => 'そら', 'body' => 'まだ見た目だけだけどね'],
-        ['name' => 'はな', 'body' => 'じゃあ記念にひとこと。はじめまして'],
-    ];
+    $messages = Message::all();
 
     return view('chat', ['messages' => $messages]);
 });
+
+Route::post('/chat', [ChatController::class, 'store']);
